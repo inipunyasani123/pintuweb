@@ -67,8 +67,5 @@ export const FACTS_UPDATED = '2026-11-02'
 /** Tanggal ISO (YYYY-MM-DD) yang paling baru. */
 export const latest = (...dates: string[]) => dates.reduce((a, b) => (b > a ? b : a))
 
-/**
- * Tautan WhatsApp dengan pesan terisi. Kode sumber "(ref: …)" tidak ditulis di sini: ditambahkan WaSource saat tautan
- * diklik (lihat lib/wa-ref.ts), jadi cukup memakai wa() di semua tempat.
- */
+/** Tautan WhatsApp dengan pesan terisi. Isinya hanya kalimat wajar seperti ketikan pelanggan, tanpa kode atau penanda asal halaman. */
 export const wa = (text: string) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`

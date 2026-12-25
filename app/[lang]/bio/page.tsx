@@ -1,7 +1,6 @@
-// Halaman "link in bio" PintuWeb sendiri, untuk dipasang di bio TikTok/Instagram (www.pintuweb.id/bio?ref=tiktok).
+// Halaman "link in bio" PintuWeb sendiri, untuk dipasang di bio TikTok/Instagram (www.pintuweb.id/bio).
 // Keputusan: hanya bahasa Indonesia (bahasa lain notFound), noindex (halaman penyalur, bukan untuk pencarian), tidak masuk
 // sitemap/hreflang (bukan bagian SEGMENTS), dan header/footer situs disembunyikan lewat CSS supaya pengunjung tidak keluar jalur.
-// ?ref= dibaca WaSource (layout) dan ikut di semua pesan WhatsApp, juga setelah pengunjung pindah ke portal galeri.
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'

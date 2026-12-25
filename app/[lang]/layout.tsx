@@ -6,7 +6,6 @@ import { Analytics } from '@vercel/analytics/next'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import StickyBar from '../components/StickyBar'
-import WaSource from '../components/WaSource'
 import { JsonLd } from '../components/Bits'
 import { DEMOS } from '../lib/demos'
 import { FOUNDER_NAME, SITE, WA_DISPLAY, wa } from '../lib/site'
@@ -146,7 +145,6 @@ export default async function LangLayout({ children, params }: { children: React
             founder: wa(pages.founder.ctaWa),
           }}
         />
-        <WaSource />
         <JsonLd data={siteGraph(lang)} />
         <Analytics />
       </body>

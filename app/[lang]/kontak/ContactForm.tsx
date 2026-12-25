@@ -6,7 +6,6 @@ import { ArrowUpRight, Check, ChevronDown, Copy, Mail } from 'lucide-react'
 import { LogoMark } from '../../components/Logo'
 import { copyText } from '../../components/CopyLink'
 import type { Hl } from '../../i18n/dict/id'
-import { withSource } from '../../lib/wa-ref'
 
 type Form = { nama: string; usaha: string; paket: string; demo: string; pesan: string }
 const EMPTY: Form = { nama: '', usaha: '', paket: '', demo: '', pesan: '' }
@@ -127,7 +126,7 @@ export default function ContactForm({ t, packages, demos, demoBySlug, waNumber, 
   const sendWa = (ev: React.FormEvent) => {
     ev.preventDefault()
     if (!validate()) return
-    window.open(withSource(`https://wa.me/${waNumber}?text=${encodeURIComponent(compose())}`, window.location.pathname), '_blank', 'noopener,noreferrer')
+    window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(compose())}`, '_blank', 'noopener,noreferrer')
   }
 
   const sendEmail = () => {
