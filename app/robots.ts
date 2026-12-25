@@ -19,7 +19,8 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: '*', allow: '/' },
       { userAgent: AI_AND_SEARCH, allow: '/' },
     ],
-    sitemap: `${SITE}/sitemap.xml`,
+    // sitemap-demo.xml = indeks peta situs semua demo di subdomain
+    sitemap: [`${SITE}/sitemap.xml`, `${SITE}/sitemap-demo.xml`],
     host: SITE,
   }
 }

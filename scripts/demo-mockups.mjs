@@ -20,7 +20,7 @@
 //   --q 360:74,...  kualitas WebP per lebar (bawaan di QUALITY)
 // Aplikasi mobile (kategori 'mobile') memakai tata letak G_PHONE: ponsel besar di depan, laptop & tablet lebih kecil.
 // Demo baru: tambahkan ke DEMOS, jalankan `node scripts/demo-mockups.mjs all <slug>`, lalu naikkan THUMB_V di
-// app/lib/demos.ts. Menu digital menampilkan lencana buka/tutup menurut jam WIB: tangkap saat kedainya buka
+// app/lib/thumbs.ts. Menu digital menampilkan lencana buka/tutup menurut jam WIB: tangkap saat kedainya buka
 // (Bakso Dalu 16.00–01.00), atau ulangi `capture <slug>` pada jamnya.
 //
 // Ukuran layar: laptop 1280×800, tablet 820×1180 (emulasi sentuh), ponsel 390×844 (emulasi seluler, DPR 2).

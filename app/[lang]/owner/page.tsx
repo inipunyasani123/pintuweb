@@ -353,6 +353,7 @@ export default async function OwnerPage({ params }: Params) {
           name: p.title,
           description: p.description,
           type: 'ProfilePage',
+          mainEntity: FOUNDER_ID, // wajib untuk ProfilePage (laporan "Halaman profil" di Search Console)
           crumbs: [
             { name: d.common.home, url: urlOf(lang, { key: 'home' }) },
             { name: p.title, url: urlOf(lang, { key: 'founder' }) },

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Search } from 'lucide-react'
 import type { Demo, DemoCategory } from '../../lib/demos'
 import { CATEGORY_COLOR } from '../../lib/portals'
+import { demoSrcSet, demoThumb } from '../../lib/thumbs'
 import type { Hl } from '../../i18n/dict/id'
 
 type Filter = 'semua' | DemoCategory
@@ -56,9 +57,7 @@ const vars = (c: DemoCategory) => ({ '--k': CATEGORY_COLOR[c].color, '--k2': CAT
 
 // Galeri semua demo: pencarian, saringan kategori berwarna, spanduk kategori (harga + galeri khususnya),
 // dan kisi kartu. Kategori tercermin di hash URL (/demo#undangan) supaya halaman lain bisa menautkannya.
-// thumbSrcSet / thumbSrc = pola srcset & src dengan {slug} (demoSrcSet / demoThumb di lib/demos.ts, sudah berversi), supaya
-// data demo tidak ikut ke bundel klien.
-export default function DemoGallery({ demos, cats, t, contactHref, pricingHref, thumbSrcSet, thumbSrc, children }: { demos: (Demo & { from?: string })[]; cats: DemoCat[]; t: DemoGalleryText; contactHref: string; pricingHref: string; thumbSrcSet: string; thumbSrc: string; children?: ReactNode }) {
+export default function DemoGallery({ demos, cats, t, contactHref, pricingHref, children }: { demos: (Demo & { from?: string })[]; cats: DemoCat[]; t: DemoGalleryText; contactHref: string; pricingHref: string; children?: ReactNode }) {
   const catOf = useMemo(() => Object.fromEntries(cats.map((c) => [c.id, c])) as Record<DemoCategory, DemoCat>, [cats])
   const [filter, setFilterState] = useState<Filter>('semua')
   const [query, setQuery] = useState('')
@@ -243,12 +242,12 @@ export default function DemoGallery({ demos, cats, t, contactHref, pricingHref, 
                         <span className="display text-base font-semibold text-white sm:text-lg">{title}</span>
                       </span>
                     ) : (
-                      // Thumbnail lokal yang sudah diperkecil (lib/demos.ts) + varian 360w/480w; tidak perlu optimizer Next.
+                      // Thumbnail lokal yang sudah diperkecil (lib/thumbs.ts) + varian 360w/480w; tidak perlu optimizer Next.
                       // sizes = lebar gambar di kisi: 2 kolom (ponsel), 3 kolom (md/lg), 4 kolom (xl).
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
-                        src={fill(thumbSrc, { slug: d.slug })}
-                        srcSet={fill(thumbSrcSet, { slug: d.slug })}
+                        src={demoThumb(d.slug)}
+                        srcSet={demoSrcSet(d.slug)}
                         sizes="(min-width: 1280px) 245px, (min-width: 1024px) calc(33vw - 45px), (min-width: 768px) calc(33vw - 40px), calc(50vw - 36px)"
                         alt={fill(t.imgAlt, { name: shared ? `${d.name} (${d.tagline})` : d.name })}
                         width={720}
